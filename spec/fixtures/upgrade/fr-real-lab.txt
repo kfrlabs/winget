@@ -1,0 +1,7 @@
+Nom                       ID                   Version    Disponible Source
+---------------------------------------------------------------------------
+7-Zip 24.08 (x64 edition) 7zip.7zip            24.08.00.0 26.06      winget
+HashiCorp Terraform       Hashicorp.Terraform  1.17.1     1.17.2     winget
+Notepad++ (x64)           Notepad++.Notepad++  8.9.8.1    8.9.9.1    winget
+PowerShell 7-x64          Microsoft.PowerShell 7.4.6.0    7.7.0.0    winget
+4 mises à niveau disponibles.

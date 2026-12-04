@@ -330,12 +330,22 @@ RSpec.describe Puppet::Type.type(:package).provider(:winget) do
 
       it 'parses every list fixture, whatever language the header uses' do
         Dir[File.join(fixtures_root, 'list', '*.txt')].sort.each do |path|
+          next if File.basename(path) == 'fr-real-lab.txt'
+
           output = File.read(path, encoding: 'UTF-8')
           result = provider.parse_winget_list(output)
           expect(result.keys).to contain_exactly('git.git', 'notepad++.notepad++'), "expected #{path} to parse"
           expect(result['git.git']).to eq({ name: 'Git', version: '2.40.0', source: 'winget', id: 'Git.Git' })
           expect(result['notepad++.notepad++'][:version]).to eq('8.5.4')
         end
+      end
+
+      it 'parses a real fr-FR lab list capture (issue #70 point 2)' do
+        output = File.read(File.join(fixtures_root, 'list', 'fr-real-lab.txt'), encoding: 'UTF-8')
+        result = provider.parse_winget_list(output)
+        expect(result['7zip.7zip'][:version]).to eq('24.08.00.0')
+        expect(result['microsoft.powershell'][:version]).to eq('7.4.6.0')
+        expect(result['notepad++.notepad++'][:version]).to eq('8.9.8.1')
       end
     end
   end

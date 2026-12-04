@@ -15,6 +15,15 @@ to `Git.Git` + `Google.Chrome`; every `list` file to the matching two
 packages — including `list/es-bom.txt`, which additionally proves a BOM plus
 a localized header parse end to end.
 
+Real lab captures (issue #70 point 2, excluded from the uniform loops with
+dedicated expectations in `spec/unit/facter/winget_facts_spec.rb`):
+- `upgrade/fr-real-lab.txt`, `list/fr-real-lab.txt`,
+  `pin_list/fr-real-lab.txt`: real `winget 1.29.380` outputs captured on a
+  fr-FR lab host (Windows 10.0.26100). Note the uppercase `ID` header (the
+  simulated `fr.txt` uses `Id`) — both parse, headers are never matched.
+  `tasks/list_upgrades.ps1` was additionally executed on that host and
+  returned the same 4 upgrade rows as JSON.
+
 Extra shapes with dedicated expectations (excluded from the uniform loops):
 - `upgrade/en-no-source.txt`: 4-column `[Name, Id, Version, Available]`
   table (no Source); versions are still read via the Available-word
