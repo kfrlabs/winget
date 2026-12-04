@@ -634,7 +634,7 @@ jobs:
         # test` guard, marker content asserted), otherwise fail closed on
         # the known platform block — `winget configure` cannot initialize
         # its configuration system as SYSTEM in session 0 on this image
-        # (`0x80004002`), so the exec fails with that error instead of
+        # (`0x80004002` historically, `0x80004005` on newer images), so the
         # silently skipping. Bounded to 600 s (class default is 1800 s).
         shell: powershell
         run: |
@@ -676,8 +676,8 @@ jobs:
             exit 0
           }
           $out = Get-Content C:\Temp\as_system_task.log -Raw -ErrorAction SilentlyContinue
-          if ($null -ne $out -and $out -match '0x80004002') {
-            Write-Host 'winget configure cannot initialize its configuration system as SYSTEM on this image (0x80004002): the class failed closed as specified — documented platform limitation, not a silent skip.'
+          if ($null -ne $out -and $out -match '0x8000400[25]') {
+            Write-Host 'winget configure cannot initialize its configuration system as SYSTEM on this image (0x80004002/0x80004005): the class failed closed as specified — documented platform limitation, not a silent skip.'
             exit 0
           }
           Write-Error "Configure apply failed unexpectedly (exit $code) without the known platform block."

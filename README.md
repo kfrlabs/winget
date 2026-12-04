@@ -1329,7 +1329,7 @@ show there:
     applies, run 2 is a no-op proving the `winget configure test` guard,
     marker content asserted), otherwise fail closed on the known platform
     block — `winget configure` cannot initialize its configuration system
-    as SYSTEM in session 0 (`0x80004002`), so the class must surface that
+    as SYSTEM in session 0 (`0x80004002`, or `0x80004005` on newer images), so the class must surface that
     error instead of silently skipping.
 13. `ensure => absent` for the package (converges, then holds; `winget list`
     must no longer show the ID), and finally `class { 'winget': ensure =>
