@@ -1,0 +1,32 @@
+Nom                                                      ID                                                                       Version           Disponible Source
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+7-Zip 24.08 (x64 edition)                                7zip.7zip                                                                24.08.00.0        26.06      winget
+HashiCorp Terraform                                      Hashicorp.Terraform                                                      1.17.1            1.17.2     winget
+Hub de commentaires                                      MSIX\Microsoft.WindowsFeedbackHub_2.2610.301.0_x64__8wekyb3d8bbwe        2.2610.301.0                 
+Microsoft .Net Native Framework Package 2.2              MSIX\Microsoft.NET.Native.Framework.2.2_2.2.29512.0_x64__8wekyb3d8bbwe   2.2.29512.0                  
+Microsoft .Net Native Framework Package 2.2              MSIX\Microsoft.NET.Native.Framework.2.2_2.2.29512.0_x86__8wekyb3d8bbwe   2.2.29512.0                  
+Microsoft .Net Native Runtime Package 2.2                Microsoft.DotNet.Native.Runtime                                          2.2.28604.0                  winget
+Microsoft .Net Native Runtime Package 2.2                Microsoft.DotNet.Native.Runtime                                          2.2.28604.0                  winget
+Microsoft Edge                                           Microsoft.Edge                                                           158.0.4370.45                winget
+Microsoft Edge                                           MSIX\Microsoft.MicrosoftEdge.Stable_158.0.4370.33_neutral__8wekyb3d8bbwe 158.0.4370.33                
+Microsoft Edge WebView2 Runtime                          Microsoft.EdgeWebView2Runtime                                            158.0.4370.45                winget
+Microsoft Visual C++ 2015 UWP Desktop Runtime Package    Microsoft.VCLibs.Desktop.14                                              14.0.33728.0                 winget
+Microsoft Visual C++ 2015 UWP Desktop Runtime Package    Microsoft.VCLibs.Desktop.14                                              14.0.33728.0                 winget
+Microsoft Visual C++ 2015 UWP Runtime Package            Microsoft.VCLibs.14                                                      14.0.33519.0                 winget
+Microsoft Visual C++ 2015 UWP Runtime Package            Microsoft.VCLibs.14                                                      14.0.33519.0                 winget
+Microsoft Windows Application Compatibility Fix Database ARP\Machine\X64\{22221111-1111-1111-1111-111111111111}.sdb               Unknown                      
+Microsoft.UI.Xaml.2.8                                    Microsoft.UI.Xaml.2.8                                                    8.2511.26001.0               winget
+Microsoft.UI.Xaml.2.8                                    Microsoft.UI.Xaml.2.8                                                    8.2501.31001.0               winget
+Notepad++                                                MSIX\NotepadPlusPlus_1.0.0.0_neutral__2247w0b46hfww                      1.0.0.0                      
+Notepad++ (x64)                                          Notepad++.Notepad++                                                      8.9.8.1           8.9.9.1    winget
+Oh My Posh                                               JanDeDobbeleer.OhMyPosh                                                  33.4.2.0                     winget
+PowerShell 7-x64                                         Microsoft.PowerShell                                                     7.4.6.0           7.7.0.0    winget
+Programme d'installation d'application                   Microsoft.AppInstaller                                                   1.29.380.0                   winget
+Sécurité Windows                                         MSIX\Microsoft.SecHealthUI_1000.29628.1000.0_x64__8wekyb3d8bbwe          1000.29628.1000.0            
+Terminal Windows                                         Microsoft.WindowsTerminal                                                1.25.3131.0                  winget
+Windows Package Manager Source (winget) V2               MSIX\Microsoft.Winget.Source_2026.1204.1126.15_neutral__8wekyb3d8bbwe    2026.1204.1126.15            
+WindowsAppRuntime.1.8                                    Microsoft.WindowsAppRuntime.1.8                                          1.8.12                       winget
+WindowsAppRuntime.1.8                                    Microsoft.WindowsAppRuntime.1.8                                          1.8.12                       winget
+WindowsAppRuntime.2                                      Microsoft.WindowsAppRuntime.2                                            2.7.0.0                      winget
+WindowsAppRuntime.2                                      Microsoft.WindowsAppRuntime.2                                            2.7.0.0                      winget
+XenServer VM Tools                                       ARP\Machine\X64\{FB9530E9-FB9C-42CF-A30A-415A877BBF34}                   9.6.1                        

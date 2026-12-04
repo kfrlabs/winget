@@ -1345,11 +1345,12 @@ show there:
 
 Coverage limits (issue #70): the job runs en-US on `windows-latest`
 (Server). Windows 10/11 client SKUs are best effort and not covered live, and
-no non-English locale is exercised live (a locale switch needs a reboot,
-which GitHub-hosted jobs do not survive; the parsers are validated against
-the simulated EN/FR/DE/ES/IT/PT table fixtures in `spec/fixtures`).
-
-A nightly `schedule` run repeats the same matrix to absorb network flakiness.
+no non-English locale is exercised live in CI (a locale switch needs a reboot,
+which GitHub-hosted jobs do not survive). French parsing is validated against
+real fr-FR lab captures (`spec/fixtures/*/fr-real-lab.txt`, winget 1.29.380)
+plus a live `list_upgrades` task run on that host; the remaining simulated
+DE/ES/IT/PT fixtures prove positional parsing only. A nightly `schedule` run
+repeats the same matrix to absorb network flakiness.
 
 ### Optional Litmus runs (local only)
 

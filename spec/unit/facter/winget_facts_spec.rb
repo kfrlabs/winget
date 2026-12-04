@@ -656,11 +656,21 @@ RSpec.describe PuppetX::Winget::Facts do
       # en-no-source (4-column Available fallback) and de-collapsed
       # (single-space data rows) carry different rows; covered below.
       Dir[File.join(fixtures_root, 'upgrade', '*.txt')].sort.each do |path|
-        next if %w[en-no-source.txt de-collapsed.txt].include?(File.basename(path))
+        next if %w[en-no-source.txt de-collapsed.txt fr-real-lab.txt].include?(File.basename(path))
 
         output = File.read(path, encoding: 'UTF-8')
         expect(described_class.parse_winget_upgrade(output)).to eq(upgrade_rows), "expected #{path} to parse"
       end
+    end
+
+    it 'parses a real fr-FR lab capture (winget 1.29.380, issue #70 point 2)' do
+      output = File.read(File.join(fixtures_root, 'upgrade', 'fr-real-lab.txt'), encoding: 'UTF-8')
+      expect(described_class.parse_winget_upgrade(output)).to eq([
+        { 'id' => '7zip.7zip', 'current_version' => '24.08.00.0', 'available_version' => '26.06' },
+        { 'id' => 'Hashicorp.Terraform', 'current_version' => '1.17.1', 'available_version' => '1.17.2' },
+        { 'id' => 'Notepad++.Notepad++', 'current_version' => '8.9.8.1', 'available_version' => '8.9.9.1' },
+        { 'id' => 'Microsoft.PowerShell', 'current_version' => '7.4.6.0', 'available_version' => '7.7.0.0' },
+      ])
     end
 
     it 'reads versions from a 4-column upgrade table with an Available column' do
@@ -705,19 +715,36 @@ RSpec.describe PuppetX::Winget::Facts do
 
     it 'parses every pin list fixture, whatever language the header uses' do
       Dir[File.join(fixtures_root, 'pin_list', '*.txt')].sort.each do |path|
+        next if File.basename(path) == 'fr-real-lab.txt'
+
         output = File.read(path, encoding: 'UTF-8')
         expect(described_class.parse_pin_list(output)).to eq(['Git.Git', 'Google.Chrome']), "expected #{path} to parse"
       end
     end
 
+    it 'parses a real fr-FR empty pin list as no pins (issue #70 point 2)' do
+      output = File.read(File.join(fixtures_root, 'pin_list', 'fr-real-lab.txt'), encoding: 'UTF-8')
+      expect(described_class.parse_pin_list(output)).to eq([])
+    end
+
     it 'parses every list fixture through the shared list parser' do
       Dir[File.join(fixtures_root, 'list', '*.txt')].sort.each do |path|
+        next if File.basename(path) == 'fr-real-lab.txt'
+
         output = File.read(path, encoding: 'UTF-8')
         result = described_class.parse_winget_list(output)
         expect(result.keys).to contain_exactly('git.git', 'notepad++.notepad++'), "expected #{path} to parse"
         expect(result['git.git'][:version]).to eq('2.40.0')
         expect(result['notepad++.notepad++'][:version]).to eq('8.5.4')
       end
+    end
+
+    it 'parses a real fr-FR lab list capture (issue #70 point 2)' do
+      output = File.read(File.join(fixtures_root, 'list', 'fr-real-lab.txt'), encoding: 'UTF-8')
+      result = described_class.parse_winget_list(output)
+      expect(result['7zip.7zip'][:version]).to eq('24.08.00.0')
+      expect(result['microsoft.powershell'][:version]).to eq('7.4.6.0')
+      expect(result['notepad++.notepad++'][:version]).to eq('8.9.8.1')
     end
   end
 
