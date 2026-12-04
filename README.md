@@ -27,7 +27,7 @@ This module provides a `winget` provider for Puppet's built-in `package` type, a
 ## Requirements
 
 - **Puppet**: >= 8.0.0 < 9.0.0 (Puppet 8, OpenVox 8 compatible)
-- **Operating System**: Windows 10 1809 (build 17763) or later, Windows Server 2022 or 2025 (Windows Server 2019: best effort, untested — see [Windows Server Support](#windows-server-support))
+- **Operating System**: Windows Server 2022 or 2025 (Windows 10 1809 (build 17763) or later and Windows 11: best effort, untested — see [Windows Server Support](#windows-server-support))
 - **Architecture**: x64 and arm64 supported
 - **Internet Access**: Required for downloading winget from the Microsoft CDN (`aka.ms/getwinget`) or GitHub (unless using `source_path` for offline installation)
 - **Proxy Support**: Configurable via `proxy` parameter
@@ -977,9 +977,13 @@ Set-Acl "C:\Program Files\WindowsApps" $acl
 
 ### Windows Server Support
 
-- Windows Server 2022 and 2025, plus Windows 10 1809+ / 11, are supported
+- Windows Server 2022 and 2025 are supported
   (CI runs on `windows-latest`; live observations in this README are from
   Windows Server 2025)
+- Windows 10 1809+ / 11 are **best effort / untested**: they remain listed in
+  `metadata.json` so the Forge does not reject installs, but they are not
+  covered by CI (no client-SKU runner). Desktop-experience differences
+  (Store integration, user-scope installs) are not validated live
 - Windows Server 2019 is **best effort / untested**: it is not covered by CI,
   and Microsoft only documents winget for Windows 10, Windows 11 and
   Windows Server 2025. On 2019 you must sideload App Installer and its
@@ -1340,7 +1344,7 @@ show there:
     silently skipping.
 
 Coverage limits (issue #70): the job runs en-US on `windows-latest`
-(Server). Windows 10/11 client SKUs are supported but not covered live, and
+(Server). Windows 10/11 client SKUs are best effort and not covered live, and
 no non-English locale is exercised live (a locale switch needs a reboot,
 which GitHub-hosted jobs do not survive; the parsers are validated against
 the simulated EN/FR/DE/ES/IT/PT table fixtures in `spec/fixtures`).

@@ -407,6 +407,8 @@ jobs:
           "@ | Set-Content -Encoding ascii C:\Temp\winget_pin_absent.pp
           powershell -NoProfile -ExecutionPolicy Bypass -File C:\Temp\Invoke-AsSystem.ps1 -ScriptPath C:\Temp\apply_manifest.ps1 -ScriptArgs "-Manifest 'C:\Temp\winget_pin_absent.pp' -AllowChanges"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          powershell -NoProfile -ExecutionPolicy Bypass -File C:\Temp\Invoke-AsSystem.ps1 -ScriptPath C:\Temp\apply_manifest.ps1 -ScriptArgs "-Manifest 'C:\Temp\winget_pin_absent.pp'"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Source remove / add / no-op / drift explicit / restore as SYSTEM
         # Exercises winget::source end to end on the built-in `winget-font`
         # source (Explicit=true originally, restored at the end, so the
@@ -473,6 +475,35 @@ jobs:
           if (-not $row[0].Explicit) { Write-Error 'winget-font source is not explicit after restore.'; exit 1 }
           '@ | Set-Content -Encoding ascii C:\Temp\assert_source_restored.ps1
           powershell -NoProfile -ExecutionPolicy Bypass -File C:\Temp\Invoke-AsSystem.ps1 -ScriptPath C:\Temp\assert_source_restored.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: winget::sources class live as SYSTEM (hash path, then idempotent)
+        # Plural hash entry point (issue #70, point 1): declare the already
+        # restored `winget-font` state through `winget::sources::entries`
+        # so the `create_resources('winget::source', ...)` path converges.
+        # Both applies must be no-ops (exit 0): the entries match the live
+        # state restored above, proving the class wrapper adds no drift.
+        shell: powershell
+        run: |
+          @"
+          class { 'winget':
+            ensure => present,
+          }
+          class { 'winget::sources':
+            entries => {
+              'winget-font' => {
+                ensure      => present,
+                url         => 'https://cdn.winget.microsoft.com/fonts',
+                source_type => 'Microsoft.PreIndexed.Package',
+                trust_level => 'trusted',
+                explicit    => true,
+              },
+            },
+          }
+          Class['winget'] -> Class['winget::sources']
+          "@ | Set-Content -Encoding ascii C:\Temp\winget_sources_class.pp
+          powershell -NoProfile -ExecutionPolicy Bypass -File C:\Temp\Invoke-AsSystem.ps1 -ScriptPath C:\Temp\apply_manifest.ps1 -ScriptArgs "-Manifest 'C:\Temp\winget_sources_class.pp'"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          powershell -NoProfile -ExecutionPolicy Bypass -File C:\Temp\Invoke-AsSystem.ps1 -ScriptPath C:\Temp\apply_manifest.ps1 -ScriptArgs "-Manifest 'C:\Temp\winget_sources_class.pp'"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Facts have the expected shapes as SYSTEM
         shell: powershell
