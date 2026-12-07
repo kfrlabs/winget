@@ -5,7 +5,7 @@
 # Host/user can be overridden with WINGET_LAB_SSH_* env vars.
 # Never pass secrets on the command line; they would land in logs.
 set -eu
-HOST="${WINGET_LAB_SSH_HOST:-172.18.122.203}"
+HOST="${WINGET_LAB_SSH_HOST:-172.18.122.202}"
 USER="${WINGET_LAB_SSH_USER:-adminlocalecritel}"
 SSH_OPTS="${WINGET_LAB_SSH_OPTS:- -o BatchMode=yes -o ConnectTimeout=15}"
 

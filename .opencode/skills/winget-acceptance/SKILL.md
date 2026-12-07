@@ -41,7 +41,7 @@ Unit tests (`pdk test unit`) and catalog compilation are never sufficient proof.
 Read `references/lab-safety.md` and `references/lab-connection.md` before
 any SSH contact.
 
-1. Verify SSH (`adminlocalecritel@172.18.122.203`) and capture: Windows
+1. Verify SSH (`adminlocalecritel@172.18.122.202`) and capture: Windows
    Server version, PowerShell version, OpenVox/Puppet agent version and
    config, WinGet version, `winget --version` as SYSTEM (scheduled task),
    active Puppet environment, deployed `winget` module version.

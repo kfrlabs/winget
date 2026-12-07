@@ -1,6 +1,6 @@
 # Lab connection (read-only checks first)
 
-Target: `adminlocalecritel@172.18.122.203`. OpenVox agent is installed.
+Target: `adminlocalecritel@172.18.122.202`. OpenVox agent is installed.
 The host belongs to an existing Puppet environment staged from GitLab
 `clients/software-activities-and-images-management-limited/puppet.git`.
 
